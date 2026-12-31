@@ -1,0 +1,23 @@
+## The problem
+
+A busy dining room needs to associate every order with the right table without asking each guest to create an account.
+
+## Proposed solution
+
+Use a table QR code to open a shared ordering session with a searchable menu.
+
+## Features and technical decisions
+
+The table token identifies a session. Menu filters and customizations shape each order. Idempotent submission protects against repeated taps, and status updates keep guests informed.
+
+## Development challenges
+
+A retry after a slow response must not send a second order to the kitchen. Payment confirmation also needs independent verification.
+
+## Outcome
+
+A public menu and ordering entry point is deployed. The repository documents order tracking and payment integration.
+
+## Next steps
+
+Test reconnection under poor restaurant Wi-Fi and support clearer group bill splitting.

@@ -1,0 +1,23 @@
+## The problem
+
+Sharing a file from a desktop to nearby phones often involves typing a long address or using a messaging account.
+
+## Proposed solution
+
+Give each upload a shareable address that a phone can read from a QR code.
+
+## Features and technical decisions
+
+The repository separates the Next.js upload interface from a Django REST API. Its development stack includes PostgreSQL and Redis. A QR code carries a reference to a file, keeping its size independent of the upload.
+
+## Development challenges
+
+Anyone who sees a code may save its address. Access rules need to be enforced when the file is requested.
+
+## Outcome
+
+A public repository documents the web application and API. Live availability is unconfirmed.
+
+## Next steps
+
+Offer revocable links, expiration controls and clearer upload limits.

@@ -1,0 +1,23 @@
+## The problem
+
+Moving business listings into a lead tracker by hand can introduce repeated records and stale website links.
+
+## Proposed solution
+
+Use n8n to connect discovery and website checks with a Google Sheets tracker.
+
+## Features and technical decisions
+
+A proposed workflow normalizes the website address, records verification status and updates a matching row. A separate review queue can retain ambiguous matches.
+
+## Development challenges
+
+A timeout and a nonexistent website need distinct states. Retries should preserve any notes added by a person.
+
+## Outcome
+
+The design targets a reviewable lead sheet. No conversion or time-saving figures are available.
+
+## Next steps
+
+Add duplicate review, source attribution and a retention policy.

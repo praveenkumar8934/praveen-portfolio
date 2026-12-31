@@ -1,0 +1,23 @@
+## The problem
+
+A spreadsheet can answer a quick question, but repeated filtering and charting make the analysis difficult to retrace.
+
+## Proposed solution
+
+Bring inspection, SQL and visual analysis into one code-free workspace.
+
+## Features and technical decisions
+
+Next.js presents the workspace. FastAPI exposes Python operations, with Pandas for tabular transformations. SQL gives analysts an alternative to point-and-click exploration.
+
+## Development challenges
+
+A column that looks numeric can contain identifiers with leading zeros. Inferred types need a review step before conversion.
+
+## Outcome
+
+The live demo shows the dashboard and analysis tools. To process datasets or run queries, start the FastAPI backend using the instructions in the repository.
+
+## Next steps
+
+Add a reproducible export of each transformation and benchmark memory use on wide files.

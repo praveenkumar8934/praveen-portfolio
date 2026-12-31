@@ -1,0 +1,23 @@
+## The problem
+
+A language model cannot reliably answer questions about documents it has never seen.
+
+## Proposed solution
+
+Retrieve relevant passages from supplied documents and websites before generating a response.
+
+## Features and technical decisions
+
+The proposed pipeline divides source text into passages, retains source locations and ranks passages against a question. The model receives the selected context alongside the question.
+
+## Development challenges
+
+A plausible answer can hide weak retrieval. The interface should expose sources and flag insufficient evidence.
+
+## Outcome
+
+The intended result is an answer that can be checked against its sources. Retrieval accuracy has not been reported.
+
+## Next steps
+
+Build a small evaluation set with answerable and deliberately unanswerable questions.

@@ -1,0 +1,15 @@
+## The question
+
+A missing value count by column can hide how many rows a cleanup would remove. Count both before choosing a policy.
+
+## A small test
+
+```python
+missing = df.isna()
+print(missing.sum())
+print(missing.any(axis=1).sum())
+```
+
+## Interpretation
+
+The first result counts cells in each column. The second counts distinct rows with a missing cell. If ten columns are empty on the same row, dropping incomplete records removes just one row. Check which fields the analysis actually needs before dropping anything.

@@ -1,0 +1,23 @@
+## The problem
+
+A speaker may switch between Hindi and English within one sentence. A fixed language setting can lose the meaning of that switch.
+
+## Proposed solution
+
+Support Hindi, English and Hinglish in the same voice interface.
+
+## Features and technical decisions
+
+The design passes a transcript to a language-processing stage, then turns the response into speech. A visible transcript would let the user correct recognition errors.
+
+## Development challenges
+
+Names and numbers can change meaning when transcribed across languages. Consequential actions should require confirmation.
+
+## Outcome
+
+The target experience is a multilingual conversation. No speech accuracy benchmark is available.
+
+## Next steps
+
+Evaluate code-switching across accents and compare performance in quiet and noisy rooms.

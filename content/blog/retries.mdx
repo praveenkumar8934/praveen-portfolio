@@ -1,0 +1,15 @@
+## The question
+
+When a webhook sender times out, it may send the same event twice. A stable event key lets the database recognize the retry.
+
+## A small test
+
+```sql
+INSERT INTO inbox (event_id, payload)
+VALUES ($1, $2)
+ON CONFLICT (event_id) DO NOTHING;
+```
+
+## Interpretation
+
+The event_id column needs a unique constraint. A second insert then leaves the first payload intact. This protects the inbox only. A worker sending an email still needs its own delivery tracking and an idempotency key if the provider supports one.

@@ -1,0 +1,347 @@
+/* Shared glass surfaces. Keep foreground contrast independent of the artwork. */
+:root {
+  --text: #c3cce1;
+  --muted: #acbbd3;
+  --accent: #b5baff;
+  --glass: #10173094;
+  --glass-dense: #10152cdb;
+  --edge: #cedaff3d;
+  --glint: #ffffff59;
+  --shine: linear-gradient(
+    118deg,
+    #eef4ff21,
+    #ccd9ff09 32%,
+    #8497ff05 66%,
+    #bedbff12
+  );
+  --shadow:
+    inset 0 1px 0 #ffffff12, inset 0 -1px 0 #acc1ff0d, 0 14px 42px #03061b35;
+  --inlay: #03091d60;
+  --ion: #5b50db;
+  --haze: 0.76;
+}
+.light {
+  --text: #333f5a;
+  --muted: #455372;
+  --accent: #3d399d;
+  --glass: #ffffff75;
+  --glass-dense: #f6f9ffde;
+  --edge: #5265a833;
+  --glint: #ffffffed;
+  --shine: linear-gradient(
+    118deg,
+    #ffffffa6,
+    #ffffff15 44%,
+    #d2deff25 78%,
+    #ffffff57
+  );
+  --shadow:
+    inset 0 1px 0 #fff9, inset 0 -1px 0 #ffffff99, 0 12px 40px #29376713;
+  --inlay: #f7faff99;
+  --ion: #5143c7;
+  --haze: 0.62;
+}
+body {
+  isolation: isolate;
+}
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url(/reflections.svg) center/100% 100% no-repeat,
+    radial-gradient(ellipse 53% 63% at 96% 19%, #7642ef7a, transparent 95%),
+    radial-gradient(ellipse 39% 46% at 2% 100%, #019ade57, transparent 96%),
+    radial-gradient(ellipse 50% 66% at 32% -18%, #4551db57, transparent 92%),
+    radial-gradient(ellipse 38% 34% at 83% 83%, #137ae44d, transparent);
+  opacity: var(--haze);
+}
+.light body:before {
+  opacity: 0.4;
+}
+.hero {
+  background: transparent;
+}
+.hero::before {
+  opacity: 0.15;
+}
+.hero .halo {
+  background: radial-gradient(closest-side, #5b4ef345, transparent);
+}
+header,
+.panel,
+.about .bio,
+.figure,
+.orbit-links button,
+.outline-btn,
+.top,
+.flow details,
+.bar nav.expanded,
+.tools label,
+.finder button,
+.finder select,
+.filters button,
+.status,
+.comparison-cards article {
+  background: var(--shine), var(--glass);
+  border: 1px solid var(--edge);
+  border-top-color: var(--glint);
+  border-left-color: color-mix(in srgb, var(--glint) 42%, var(--edge));
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+}
+header,
+.bar nav.expanded,
+.palette.panel,
+.chat.panel,
+.compare-dialog.panel,
+.compare-head {
+  --glass: var(--glass-dense);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  backdrop-filter: blur(24px) saturate(155%);
+}
+header {
+  background:
+    linear-gradient(112deg, #ffffff17, #878fff09 42%, #b5c5ff16),
+    color-mix(in srgb, var(--glass-dense) 82%, transparent);
+  border-radius: 26px;
+}
+header:after,
+.figure:after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -1px 6% auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff94 14%,
+    transparent 41%,
+    transparent 70%,
+    #ffffff7a 93%,
+    transparent
+  );
+}
+.bar .outline-btn,
+.actions .outline-btn,
+.contact .outline-btn {
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-top-color: var(--glint);
+  background:
+    linear-gradient(120deg, #ffffff1c, #a4b1ff0a 48%, #ffffff09), var(--glass);
+}
+.bar .outline-btn:hover,
+.actions .outline-btn:hover,
+.contact .outline-btn:hover,
+.tilt:hover,
+.filters button:hover,
+.finder button:hover {
+  background:
+    radial-gradient(
+      380px circle at var(--x, 50%) var(--y, 0%),
+      #8f9cff2b,
+      transparent
+    ),
+    var(--shine), var(--glass);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.primary,
+.primary:hover,
+.assistant,
+.filters [aria-pressed="true"],
+.filters [aria-pressed="true"]:hover,
+.finder [aria-pressed="true"],
+.figure [aria-pressed="true"] {
+  color: #fff;
+  background:
+    linear-gradient(
+      160deg,
+      #ffffff42,
+      transparent 37%,
+      #321f9a33 68%,
+      #baaaff40
+    ),
+    var(--ion);
+  border: 1px solid #aabfff99;
+  border-top-color: #eeeaffc9;
+  box-shadow:
+    inset 0 2px 4px #ffffff2b,
+    inset 0 -4px 10px #2826ac40,
+    0 6px 24px #6353ee36;
+}
+.primary:hover {
+  --ion: #493bbd;
+}
+.figure [aria-pressed="true"] svg,
+.figure [aria-pressed="true"]:hover,
+.finder [aria-pressed="true"] svg {
+  color: white;
+}
+.figure [aria-pressed="true"] {
+  border: 0;
+}
+.figure,
+.orbit-links button {
+  background:
+    var(--shine), color-mix(in srgb, var(--glass-dense) 73%, transparent);
+  box-shadow:
+    var(--shadow),
+    inset 0 0 10px #8198fa18;
+}
+.orbit-links button {
+  border-radius: 18px;
+}
+.status {
+  background: linear-gradient(115deg, #2ad7ac24, #71ffdb08), var(--glass);
+  border-color: #64efca59;
+  color: #b1ffdf;
+}
+.light .status {
+  color: #07543e;
+  border-color: #1f9c724d;
+}
+.profile-frame {
+  border: clamp(7px, 0.8vw, 14px) solid transparent;
+  outline: 1px solid #fff7;
+  background: linear-gradient(
+      140deg,
+      #ffffffc9,
+      #7fc1ff29 25%,
+      #422aaa55 44%,
+      #a7faffbd 73%,
+      #6d8dfc24 90%,
+      #ffffffb0
+    )
+    border-box;
+  box-shadow:
+    0 0 0 5px #bbcaff1c,
+    0 0 34px #8b9dff42,
+    inset 0 0 16px #ffffff66;
+}
+.profile-frame img {
+  border-radius: inherit;
+}
+.profile-frame:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px #ffffff66,
+    inset 2px 4px 20px #15142a3d;
+  background: linear-gradient(
+    135deg,
+    #ffffff38,
+    transparent 24%,
+    transparent 78%,
+    #cbecff22
+  );
+}
+.panel {
+  border-radius: 24px;
+}
+.tags > *,
+.service > svg,
+.icon:hover {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border-color: var(--edge);
+  box-shadow: inset 0 1px 0 #ffffff18;
+}
+input,
+select,
+textarea,
+[cmdk-item][aria-selected="true"] {
+  background: var(--inlay);
+  border-color: var(--edge);
+  box-shadow: inset 0 2px 6px #02051a0d;
+}
+.tools input {
+  box-shadow: none;
+}
+option {
+  background: var(--surface);
+  color: var(--ink);
+}
+.compare-head {
+  background: var(--glass-dense);
+}
+.overlay {
+  background: #03071b80;
+  backdrop-filter: blur(7px);
+}
+.light .overlay {
+  background: #25386042;
+}
+.panel .filters button,
+.comparison-cards article,
+.bar .outline-btn {
+  backdrop-filter: none;
+}
+@media (max-width: 759px) {
+  header {
+    border-radius: 20px;
+  }
+  .assistant {
+    color: var(--accent);
+    border: 1px solid var(--edge);
+    background: var(--shine), var(--glass);
+    box-shadow: inset 0 1px #ffffff25;
+  }
+  .panel,
+  .orbit-links button,
+  .figure {
+    backdrop-filter: blur(11px) saturate(130%);
+  }
+  body:before {
+    background-size:
+      145% 100%,
+      auto,
+      auto,
+      auto,
+      auto;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body:before {
+    display: none;
+  }
+  :root,
+  .light,
+  header,
+  .panel,
+  .bar nav.expanded,
+  .figure,
+  .orbit-links button {
+    --glass: var(--surface);
+    --glass-dense: var(--surface);
+    --shine: linear-gradient(transparent, transparent);
+  }
+  header,
+  .figure,
+  .orbit-links button,
+  .panel,
+  .bar nav.expanded,
+  .chat.panel,
+  .palette.panel,
+  .compare-dialog.panel {
+    backdrop-filter: none;
+    background: var(--surface);
+  }
+}
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  header,
+  .figure,
+  .orbit-links button,
+  .panel,
+  .bar nav.expanded {
+    background: var(--surface);
+  }
+}

@@ -1,0 +1,21 @@
+## Helping families choose a school
+
+The Nova Academy website brings course information, faculty profiles and campus photographs together. A family can check what the school teaches and who teaches it before starting an admissions inquiry.
+
+## From the homepage to admissions
+
+The homepage introduces the academy, then presents courses, teachers, testimonials and a gallery. The contact section provides a direct route to the admissions team.
+
+## How the website is organized
+
+Next.js composes the homepage from separate React components written in TypeScript. Tailwind CSS handles the layout. Separate components let the school update the course catalog or gallery without changing the inquiry form.
+
+The contact component requests a CAPTCHA challenge and submits the inquiry to a contact API. Keeping this step at the end lets families browse the school first.
+
+## Project scope
+
+The repository contains the public site and inquiry flow. The portfolio describes the implementation visible in the source. Delivery of admissions inquiries has not been independently tested.
+
+## Next improvement
+
+Carry the selected course into the contact form so families do not have to enter it again.

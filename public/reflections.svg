@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="edge" x2="1" y2=".32">
+   <stop stop-color="#79eeff" stop-opacity=".05"/><stop offset=".19" stop-color="#7dd8ff" stop-opacity=".65"/>
+   <stop offset=".46" stop-color="#746eff" stop-opacity=".12"/><stop offset=".72" stop-color="#a880ff" stop-opacity=".7"/><stop offset="1" stop-color="#b3efff" stop-opacity=".1"/>
+  </linearGradient>
+  <linearGradient id="film" x2=".15" y2="1">
+   <stop stop-color="#b793ff" stop-opacity=".32"/><stop offset=".5" stop-color="#6c69ff" stop-opacity=".05"/><stop offset=".84" stop-color="#229aff" stop-opacity=".11"/><stop offset="1" stop-color="#81faff" stop-opacity=".26"/>
+  </linearGradient>
+  <linearGradient id="blue" x2=".8" y2=".55">
+   <stop stop-color="#40cbff" stop-opacity=".42"/><stop offset=".46" stop-color="#5453fc" stop-opacity=".15"/><stop offset=".8" stop-color="#9a87ff" stop-opacity=".04"/><stop offset="1" stop-color="#7974ff" stop-opacity=".26"/>
+  </linearGradient>
+ </defs>
+ <g stroke="url(#edge)" stroke-width="1.2">
+  <path fill="url(#film)" d="M760 -40C1250 70 1430 23 1640 465L1640 90C1320 170 1140 -160 760 -40Z"/>
+  <path fill="url(#blue)" d="M-30 755C206 1040 722 1180 1130 566C808 1110 367 1040 -30 916Z"/>
+  <path fill="url(#film)" d="M-40 845C355 1050 745 1034 1070 654C717 1160 360 1120 -40 910Z"/>
+  <path fill="url(#blue)" opacity=".65" d="M1380 -50C1740 404 1510 770 1000 1100C1330 984 1810 560 1380 -50Z"/>
+ </g>
+</svg>

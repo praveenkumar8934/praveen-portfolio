@@ -1,0 +1,23 @@
+## The problem
+
+Keyword overlap can miss equivalent skills, while an unconstrained model can overlook hard requirements.
+
+## Proposed solution
+
+Combine language-model analysis with explicit criteria and expose the reasons behind a match.
+
+## Features and technical decisions
+
+The design separates résumé evidence from job requirements. PostgreSQL can retain the records and Redis can cache repeated comparisons. The score should distinguish missing evidence from a confirmed mismatch.
+
+## Development challenges
+
+A score can imply more certainty than the input supports. Keep source passages visible for human review.
+
+## Outcome
+
+The intended output is an explainable comparison for the applicant. Match quality has not been published.
+
+## Next steps
+
+Evaluate agreement with human reviewers and check for bias across differently worded résumés.

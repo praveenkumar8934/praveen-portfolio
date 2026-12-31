@@ -1,0 +1,23 @@
+## The problem
+
+A teacher recording attendance and a parent checking progress need different views of the same student record.
+
+## Proposed solution
+
+Provide role-specific applications around a shared coaching management service.
+
+## Features and technical decisions
+
+React Native clients connect to FastAPI and Neon PostgreSQL. The mobile application uses SQLite to cache data and queue attendance drafts during a connection loss.
+
+## Development challenges
+
+Queued attendance must reconcile with later edits. Role checks must prevent access to unrelated student records.
+
+## Outcome
+
+The public site is deployed. The repository describes the mobile clients and backend.
+
+## Next steps
+
+Test simultaneous offline edits and make the resolution history visible to staff.

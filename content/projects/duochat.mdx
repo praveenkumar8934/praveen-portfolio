@@ -1,0 +1,23 @@
+## A conversation for two
+
+DuoChat gives two people a dedicated place to stay in touch. A short message, a voice recording and a photo can all belong to the same conversation.
+
+## How two people connect
+
+One person signs in and creates a single-use invitation. The recipient accepts it to start a direct conversation. The sender can revoke an unused invitation or give it an expiry time.
+
+## How the application works
+
+The Next.js interface uses TypeScript and Supabase authentication. PostgreSQL holds the invitation and conversation records. The invitation flow associates the accepted invite with a conversation so both participants can return to the same thread.
+
+## Real-time messages
+
+The project includes message status indicators and media sharing. A practical challenge is keeping the conversation consistent when someone loses connectivity while sending an attachment.
+
+## What the demo covers
+
+The public landing page shows a sample conversation, sign-in options and a feature walkthrough. Private messaging requires accounts and an invitation.
+
+## Next improvement
+
+Give interrupted uploads a visible retry option and keep the unsent message available while the connection recovers.

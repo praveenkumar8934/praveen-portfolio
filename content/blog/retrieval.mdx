@@ -1,0 +1,14 @@
+## The question
+
+When a document assistant misses an answer, test whether the right paragraph ever reached the model. Label a source passage for a known question.
+
+## A small test
+
+```python
+def hit_at_k(expected_id, results, k=5):
+    return expected_id in [r.id for r in results[:k]]
+```
+
+## Interpretation
+
+A miss points to ingestion, chunking or ranking. On a hit, inspect the actual context passed to the model. A passage can rank first and still disappear during truncation. Repeat across multiple questions before changing the prompt.
