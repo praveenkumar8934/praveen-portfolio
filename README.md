@@ -1,5 +1,7 @@
 # Praveen Kumar portfolio
 
+[Live portfolio](https://praveen-portfolio-brown.vercel.app) · [Project catalog](https://praveen-portfolio-brown.vercel.app/#projects)
+
 A Next.js App Router portfolio using React, strict TypeScript, Tailwind CSS, MDX, Motion, GSAP, React Three Fiber and Drei. The typography and all visual assets are local. No paid service or account is required to browse the site.
 
 ## Windows setup

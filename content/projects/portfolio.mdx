@@ -1,0 +1,15 @@
+## The problem
+
+Someone hiring for a data role may want to see dashboards first. A developer reviewing the same work may want to compare frameworks or open the source code.
+
+## How it works
+
+Visitors can search by keyword, filter by technology or live demo availability, and compare two projects side by side. Sharing the filtered URL lets someone else open the same selection.
+
+## Technical decisions
+
+The cards and comparison view read from a shared TypeScript catalog. Next.js builds a page for each project from MDX, so the longer explanations stay separate from the short card descriptions.
+
+## Accessibility and testing
+
+The portfolio offers keyboard navigation and static alternatives to animated scenes. Playwright tests cover small and large screens, project filters and accessibility checks in both themes.

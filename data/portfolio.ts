@@ -162,6 +162,19 @@ export const projects: Project[] = [
     screenshot: "/interview.jpg",
   },
   {
+    slug: "portfolio",
+    title: "Praveen Kumar Portfolio",
+    description:
+      "Search projects by technology, compare two builds side by side and share a filtered view.",
+    categories: ["Full-Stack"],
+    stack: ["Next.js", "TypeScript", "Three.js", "MDX"],
+    flow: ["Project catalog", "Filters", "Comparison", "Case study"],
+    status: "Deployed",
+    repo: "praveen-portfolio",
+    demo: "https://praveen-portfolio-brown.vercel.app",
+    screenshot: "/portfolio.jpg",
+  },
+  {
     slug: "school",
     title: "Nova Academy School Website",
     description:
