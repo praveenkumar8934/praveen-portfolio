@@ -26,8 +26,8 @@ export const metadata = {
   icons: { icon: "/icon.svg" },
   metadataBase: new URL(site),
   ...meta(
-    profile.name + " | " + profile.roles.join(" · "),
-    profile.description,
+    profile.name + " | AI, Data & Full-Stack Portfolio",
+    "Explore my AI applications, data dashboards and web projects with live demos, source code and case studies.",
     "/",
   ),
   keywords: [
